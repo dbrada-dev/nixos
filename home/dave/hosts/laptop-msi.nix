@@ -67,4 +67,6 @@
     xdg-utils
     zathura
   ];
+
+  home.stateVersion = "26.05";
 }

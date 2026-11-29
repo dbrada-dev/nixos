@@ -13,6 +13,7 @@
     ../modules/pkg-starship.nix
     ../modules/pkg-swaync.nix
     ../modules/pkg-waybar.nix
+    ../modules/pkg-wireplumber.nix
     ../modules/pkg-yazi.nix
     ../modules/pkg-zoxide.nix
     # Package groups
@@ -42,7 +43,7 @@
     htop
     imv
     jetbrains.idea
-    jetbrains.rider
+    # jetbrains.rider
     jq
     maven
     obsidian
@@ -62,4 +63,6 @@
     xdg-utils
     zathura
   ];
+
+  home.stateVersion = "26.11";
 }
