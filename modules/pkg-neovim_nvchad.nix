@@ -36,11 +36,6 @@ in
       sg-nvim
     ];
 
-    extraPackages = with pkgs; [
-      stylua
-      prettier
-    ];
-
     globals = {
       mapleader = " ";
       maplocalleader = ",";

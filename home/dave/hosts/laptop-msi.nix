@@ -1,10 +1,19 @@
 { pkgs, ... }: {
   imports = [
+    # Package groups
+    ../modules/pgr-fonts.nix
+    ../modules/pgr-latex.nix
+    ../modules/pgr-lua.nix
+    ../modules/pgr-rust.nix
+    ../modules/pgr-rust_esp32.nix
+    ../modules/pgr-web_dev.nix
+    ../modules/pgr-xdg_portals.nix
     # Packages
     ../modules/pkg-fastfetch.nix
     ../modules/pkg-fish.nix
     ../modules/pkg-foot.nix
     ../modules/pkg-git.nix
+    ../modules/pkg-horizon-mc.nix
     ../modules/pkg-hyprland.nix
     ../modules/pkg-hyprlock.nix
     ../modules/pkg-neovim.nix
@@ -13,14 +22,10 @@
     ../modules/pkg-starship.nix
     ../modules/pkg-swaync.nix
     ../modules/pkg-waybar.nix
+    ../modules/pkg-wireplumber.nix
     ../modules/pkg-wlctl.nix
     ../modules/pkg-yazi.nix
     ../modules/pkg-zoxide.nix
-    # Package groups
-    ../modules/pgr-fonts.nix
-    ../modules/pgr-rust.nix
-    ../modules/pgr-rust_esp32.nix
-    ../modules/pgr-xdg_portals.nix
     # System
     ../modules/sys-shell.nix
   ];

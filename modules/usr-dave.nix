@@ -1,6 +1,8 @@
 { ... }: {
   imports = [
+    ./pkg-flake-compat.nix
     ./pkg-home_manager.nix
+    ./pkg-nixvim.nix
   ];
 
   users.users.dave = {
