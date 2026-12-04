@@ -2,34 +2,30 @@
 
 let
   runtimeLibs = with pkgs; [
-    stdenv.cc.cc.lib
     alsa-lib
-    libpulseaudio
-    udev
-    libxkbcommon
-    libxcb
-    wayland
+    flite
     libGL
+    libxcb
+    libxkbcommon
+    libX11
+    libXcursor
+    libXi
+    libXrandr
+    stdenv.cc.cc.lib
+    udev
     vulkan-loader
-    xorg.libX11
-    xorg.libXcursor
-    xorg.libXi
-    xorg.libXrandr
-    fontconfig
-    freetype
-    dbus
-    openssl
-    zlib
+    wayland
   ];
 
   horizon = pkgs.stdenv.mkDerivation rec {
     pname = "horizon-launcher";
-    version = "0.2.108";
+    version = "0.2.109-mirror.2";
+    version-hash = "7ce09f3398a1906406e744ce147737523c4c15f8b12532a8ff81aec7244c6383";
 
     src = pkgs.fetchurl {
       name = "horizon-launcher-linux-x86_64.tar.gz";
-      url = "https://sourceforge.net/projects/horizon-rust.mirror/files/launcher%40${version}/horizon-launcher-linux-x86_64.tar.gz/download";
-      hash = "sha256-qX94e/vOab9W83ppv0SeDZp+9037y5B4ZakTsiaRo2U=";
+      url = "https://dl.playhorizon.dev/launcher%40${version}/horizon-launcher-linux-x86_64.tar.gz";
+      sha256 = "${version-hash}";
     };
 
     sourceRoot = ".";
