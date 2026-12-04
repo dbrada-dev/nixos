@@ -10,12 +10,13 @@
 
     shellAliases = {
       da = "date +'%Y-%m-%dT%H:%M:%S%z'";
-      ls = "eza -l --color=always --group-directories-first";
-      la = "eza -al --color=always --group-directories-first";
+      ls = "eza -lhgM --color=always --group-directories-first";
+      la = "eza -alhgM --color=always --group-directories-first";
       cat = "bat -p";
       se = "sudo -E nvim";
       archive = "bsdtar -acvf";
-      lsblkp = "lsblk -o NAME,FSTYPE,TYPE,SIZE,UUID,PARTUUID,MAJ:MIN,RM,RO,MOUNTPOINTS";
+      lsblk = "lsblk --sort name --tree -o name,type,size,maj:min,rm,ro,mountpoints";
+      lsblkp = "lsblk --sort name --tree -o name,type,fstype,size,uuid,maj:min,rm,ro,mountpoints";
       gmn = "xdg-open 'https://gemini.google.com/app?=' & disown";
       update = "sudo nixos-rebuild switch";
       pkgq = "nix-store -q --requisites /run/current-system | cut -d'-' -f2- | grep -i";

@@ -35,12 +35,6 @@
       
       rm -rf ~/.temp_session
 
-      function update-git
-        sudo git -C /etc/nixos add -A
-        and sudo -E git -C /etc/nixos commit $argv
-        and sudo nixos-rebuild switch
-      end
-
       function agy --description 'Run agy inside a sandbox folder if launched from the home directory'
         if test "$PWD" = "$HOME"
           mkdir -p "$HOME/.gemini/.agy-sb"

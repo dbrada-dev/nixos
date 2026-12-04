@@ -14,8 +14,8 @@ in
     useUserPackages = true;
     backupFileExtension = "bak";
     extraSpecialArgs = {
+      device = device;
       inputs = config.inputs;
-      host = device.host;
     };
   };
 }
