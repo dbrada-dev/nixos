@@ -11,17 +11,12 @@
     # Packages
     ../modules/pkg-fastfetch.nix
     ../modules/pkg-fish.nix
-    ../modules/pkg-foot.nix
     ../modules/pkg-git.nix
     ../modules/pkg-horizon-mc.nix
     ../modules/pkg-hyprland.nix
-    ../modules/pkg-hyprlock.nix
     ../modules/pkg-neovim.nix
-    ../modules/pkg-rofi.nix
     ../modules/pkg-rust_rover.nix
     ../modules/pkg-starship.nix
-    ../modules/pkg-swaync.nix
-    ../modules/pkg-waybar.nix
     ../modules/pkg-wireplumber.nix
     ../modules/pkg-wlctl.nix
     ../modules/pkg-yazi.nix
