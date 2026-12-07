@@ -6,7 +6,7 @@
     ./sys-grub.nix
   ];
 
-  boot.kernelPackages = pkgs.linuxPackagesFor config.inputs.chaoticPkgs.linux_cachyos;
+  boot.kernelPackages = pkgs.linuxPackagesFor config.inputs.chaoticPkgs.linux_cachyos-bore;
 
   boot.loader.grub = {
     extraEntries = lib.mkBefore ''
