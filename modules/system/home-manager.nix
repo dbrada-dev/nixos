@@ -18,6 +18,7 @@ in
     backupFileExtension = "bak";
 
     extraSpecialArgs = {
+      inherit sources;
       nixvim = import sources.nixvim;
       flake-compat = import sources.flake-compat;
       pkgs-unstable = import sources.nixpkgs-unstble {

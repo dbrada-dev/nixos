@@ -29,15 +29,23 @@
       "url": "https://github.com/nix-community/home-manager/archive/3be7d9ff828ecc71ea5f1228ccaa235e59c510a0.tar.gz",
       "hash": "sha256-zybrwawu3muLEEEariE7Jb8cQQV/UyjmL5q3OzTJVmU="
     },
+    "horizon-launcher": {
+      "type": "Url",
+      "url": "https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.109/horizon-launcher-linux-x86_64.tar.gz",
+      "unpack": false,
+      "hash": "sha256-3vH+vY8aMPEI2BrjIbm2h9SXEVBInMm0q4//QxfYsUU="
+    },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-26.11",
+      "artifact": "nixexprs.tar.xz",
       "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2099.66c57d832198/nixexprs.tar.xz",
       "hash": "sha256-Cx6EL0p+aPGVgahpO5NB3z3iPT21IitThob5I1HX4dc="
     },
     "nixpkgs-unstable": {
       "type": "Channel",
       "name": "nixos-unstable",
+      "artifact": "nixexprs.tar.xz",
       "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz",
       "hash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk="
     },
@@ -53,7 +61,20 @@
       "revision": "ab37930d067069ce5ae18d656a5b4a6d0633e207",
       "url": "https://github.com/nix-community/nixvim/archive/ab37930d067069ce5ae18d656a5b4a6d0633e207.tar.gz",
       "hash": "sha256-HmyZv0gA+w9Du7Ki9pIEyZxY95Zk/Ps9loizCNszQ+8="
+    },
+    "wlctl": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "aashish-thapa",
+        "repo": "wlctl"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "8a885dbbdf76e1b3ace99912f0f6f6ccfe53e0b8",
+      "url": "https://github.com/aashish-thapa/wlctl/archive/8a885dbbdf76e1b3ace99912f0f6f6ccfe53e0b8.tar.gz",
+      "hash": "sha256-ekrzW0MF8umqEopkcM1NCruC6X2G5nf3wQCVYzG+yAs="
     }
   },
-  "version": 7
+  "version": 8
 }

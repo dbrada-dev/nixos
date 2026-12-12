@@ -10,10 +10,12 @@
     ../modules/packages/fastfetch.nix
     ../modules/packages/fish.nix
     ../modules/packages/git.nix
+    ../modules/packages/horizon-mc.nix
     ../modules/packages/hyprland.nix
     ../modules/packages/neovim.nix
     ../modules/packages/starship.nix
     ../modules/packages/wireplumber.nix
+    ../modules/packages/wlctl.nix
     ../modules/packages/yazi.nix
     ../modules/system/shell.nix
   ];
@@ -32,7 +34,6 @@
     poppler-utils
     python3
     ripgrep
-    swayosd
     util-linux
     whitesur-icon-theme
     wl-clipboard
