@@ -15,3 +15,4 @@
     uuid = "1A2B-3C4D"; # uuid of the partition, needed if nix-efi is false
   };
 }
+```
