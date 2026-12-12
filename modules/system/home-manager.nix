@@ -1,10 +1,15 @@
-args@{ lib, ... }:
+{ pkgs, ... }:
 let
-  home-manager = (import ../../npins).home-manager;
+  sources = import ../../npins;
 in
 {
   imports = [
-    "${home-manager}/nixos"
+    "${sources.home-manager}/nixos"
+  ];
+
+  environment.pathsToLink = [
+    "/share/applications"
+    "/share/xdg-desktop-portal"
   ];
 
   home-manager = {
@@ -12,9 +17,13 @@ in
     useUserPackages = true;
     backupFileExtension = "bak";
 
-    extraSpecialArgs =
-      lib.optionalAttrs (args ? flake-compat) { inherit (args) flake-compat; }
-      // lib.optionalAttrs (args ? nixvim) { inherit (args) nixvim; }
-      // lib.optionalAttrs (args ? pkgs-unstable) { inherit (args) pkgs-unstable; };
+    extraSpecialArgs = {
+      nixvim = import sources.nixvim;
+      flake-compat = import sources.flake-compat;
+      pkgs-unstable = import sources.nixpkgs-unstble {
+        system = pkgs.stdenv.hostPlatform.system;
+        config = pkgs.config;
+      };
+    };
   };
 }

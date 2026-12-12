@@ -2,6 +2,7 @@
   imports = [
     ../../modules/packages/groups/core-packages.nix
     ../../modules/packages/fish.nix
+    ../../modules/packages/hyprland.nix
     ../../modules/packages/neovim-nvchad.nix
     ../../modules/packages/nix-ld.nix
     ../../modules/packages/steam.nix
