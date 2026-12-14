@@ -1,6 +1,6 @@
-{ pkgs, ... }: {
+{ mod-root, pkgs, ... }: {
   imports = [
-    ../neovim.nix
+    (mod-root "dave" "packages/neovim.nix")
   ];
 
   programs.nixvim = { lib, ... }: {

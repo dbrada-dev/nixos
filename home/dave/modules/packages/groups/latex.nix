@@ -1,7 +1,7 @@
-{ pkgs, ... }: {
+{ mod-root, pkgs, ... }: {
   imports = [
-    ./lua.nix
-    ../neovim.nix
+    (mod-root "dave" "packages/groups/lua.nix")
+    (mod-root "dave" "packages/neovim.nix")
   ];
 
   programs.nixvim = { lib, ... }: {

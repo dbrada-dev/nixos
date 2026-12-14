@@ -1,6 +1,6 @@
-{ ... }: {
+{ mod-root, ... }: {
   imports = [
-    ../services/32bit-graphics.nix
+    (mod-root "services/32bit-graphics.nix")
   ];
 
   programs.steam = {

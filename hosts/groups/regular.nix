@@ -1,21 +1,21 @@
-{ ... }: {
+{ mod-root, ... }: {
   imports = [
-    ../../modules/packages/groups/core-packages.nix
-    ../../modules/packages/fish.nix
-    ../../modules/packages/hyprland.nix
-    ../../modules/packages/neovim-nvchad.nix
-    ../../modules/packages/nix-ld.nix
-    ../../modules/packages/steam.nix
-    ../../modules/services/bluetooth.nix
-    ../../modules/services/network-manager.nix
-    ../../modules/services/ssh-off.nix
-    ../../modules/system/grub.nix
-    ../../modules/system/io-scheduler.nix
-    ../../modules/system/locale-prg.nix
-    ../../modules/system/shell.nix
-    ../../modules/system/sudo.nix
-    ../../modules/system/tty.nix
-    ../../modules/system/zram.nix
-    ../../modules/users/dave.nix
+    (mod-root "packages/groups/core-packages.nix")
+    (mod-root "packages/fish.nix")
+    (mod-root "packages/hyprland.nix")
+    (mod-root "packages/nix-ld.nix")
+    (mod-root "packages/steam.nix")
+    (mod-root "services/bluetooth.nix")
+    (mod-root "services/network-manager.nix")
+    (mod-root "services/ssh-off.nix")
+    (mod-root "system/grub.nix")
+    (mod-root "system/io-scheduler.nix")
+    (mod-root "system/locale-prg.nix")
+    (mod-root "system/nixpkgs-unstable.nix")
+    (mod-root "system/shell.nix")
+    (mod-root "system/sudo.nix")
+    (mod-root "system/tty.nix")
+    (mod-root "system/zram.nix")
+    (mod-root "users/dave.nix")
   ];
 }

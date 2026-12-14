@@ -1,5 +1,5 @@
-{ ... }: {
+{ mod-root, ... }: {
   imports = [
-    ../../modules/packages/groups/core-packages.nix
+    (mod-root "packages/groups/core-packages.nix")
   ];
 }

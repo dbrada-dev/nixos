@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, mod-root, pkgs, ... }:
 
 let
   power-profile = pkgs.writeShellApplication {
@@ -82,7 +82,7 @@ let
 in
 {
   imports = [
-    ./set-cpu-gov.nix
+    (mod-root "scripts/set-cpu-gov.nix")
   ];
 
   config = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 {

@@ -1,6 +1,7 @@
-{ pkgs, ... }: {
+{ mod-root, pkgs, ... }: {
   imports = [
-    ../git.nix
+    (mod-root "packages/git.nix")
+    (mod-root "packages/neovim.nix")
   ];
 
   environment.systemPackages = with pkgs; [

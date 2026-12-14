@@ -1,4 +1,4 @@
-{ npins, ... }: {
+{ mod-root, npins, ... }: {
   imports = [
     "${npins.home-manager}/nixos"
   ];
@@ -15,6 +15,7 @@
 
     extraSpecialArgs = {
       inherit npins;
+      mod-root = user: p: (mod-root "..") + "/home/${user}/modules/${p}";
     };
   };
 }

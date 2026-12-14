@@ -1,6 +1,6 @@
-{ pkgs, ... }: {
+{ mod-root, pkgs, ... }: {
   imports = [
-    ../packages/starship.nix
+    (mod-root "packages/starship.nix")
   ];
 
   environment = {

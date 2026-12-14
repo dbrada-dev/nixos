@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ mod-root, pkgs, ... }:
 
 let
   launcherDeps = pkgs.buildEnv {
@@ -21,8 +21,8 @@ let
 in
 {
   imports = [
-    ./groups/xdg-portals.nix
-    ./foot.nix
+    (mod-root "dave" "packages/groups/xdg-portals.nix")
+    (mod-root "dave" "packages/foot.nix")
   ];
 
   home.packages = [ pkgs.wl-clipboard ];

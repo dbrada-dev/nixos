@@ -1,23 +1,23 @@
-{ pkgs, ... }: {
+{ mod-root, pkgs, ... }: {
   imports = [
-    ../modules/packages/groups/fonts.nix
-    ../modules/packages/groups/latex.nix
-    ../modules/packages/groups/lua.nix
-    ../modules/packages/groups/rust.nix
-    ../modules/packages/groups/rust-esp32.nix
-    ../modules/packages/groups/web-dev.nix
-    ../modules/packages/groups/xdg-portals.nix
-    ../modules/packages/fastfetch.nix
-    ../modules/packages/fish.nix
-    ../modules/packages/git.nix
-    ../modules/packages/horizon-mc.nix
-    ../modules/packages/hyprland.nix
-    ../modules/packages/neovim.nix
-    ../modules/packages/starship.nix
-    ../modules/packages/wireplumber.nix
-    ../modules/packages/wlctl.nix
-    ../modules/packages/yazi.nix
-    ../modules/system/shell.nix
+    (mod-root "dave" "packages/groups/fonts.nix")
+    (mod-root "dave" "packages/groups/latex.nix")
+    (mod-root "dave" "packages/groups/lua.nix")
+    (mod-root "dave" "packages/groups/rust.nix")
+    (mod-root "dave" "packages/groups/rust-esp32.nix")
+    (mod-root "dave" "packages/groups/web-dev.nix")
+    (mod-root "dave" "packages/groups/xdg-portals.nix")
+    (mod-root "dave" "packages/fastfetch.nix")
+    (mod-root "dave" "packages/fish.nix")
+    (mod-root "dave" "packages/git.nix")
+    (mod-root "dave" "packages/horizon-mc.nix")
+    (mod-root "dave" "packages/hyprland.nix")
+    (mod-root "dave" "packages/neovim.nix")
+    (mod-root "dave" "packages/starship.nix")
+    (mod-root "dave" "packages/wireplumber.nix")
+    (mod-root "dave" "packages/wlctl.nix")
+    (mod-root "dave" "packages/yazi.nix")
+    (mod-root "dave" "system/shell.nix")
   ];
 
   home.packages = with pkgs; [

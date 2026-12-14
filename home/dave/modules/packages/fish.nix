@@ -1,7 +1,7 @@
-{ pkgs, ... }: {
+{ mod-root, pkgs, ... }: {
   imports = [
-    ./fastfetch.nix
-    ./zoxide.nix
+    (mod-root "dave" "packages/fastfetch.nix")
+    (mod-root "dave" "packages/zoxide.nix")
   ];
 
   home.packages = with pkgs; [

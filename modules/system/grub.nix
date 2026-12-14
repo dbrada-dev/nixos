@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, mod-root, pkgs, ... }:
 let
   cfg = config.boot.loader.customEntries;
 
@@ -32,7 +32,7 @@ let
 in
 {
   imports = [
-    ./boot-entries.nix
+    (mod-root "system/boot-entries.nix")
   ];
 
   boot.loader.efi = {

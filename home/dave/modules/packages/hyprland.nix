@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, mod-root, pkgs, ... }:
 
 let
   mainmod = "SUPER";
@@ -39,13 +39,13 @@ let
 in
 {
   imports = [
-    ./groups/xdg-portals.nix
-    ./foot.nix
-    ./hyprlock.nix
-    ./rofi.nix
-    ./swaync.nix
-    ./waybar.nix
-    ./yazi.nix
+    (mod-root "dave" "packages/groups/xdg-portals.nix")
+    (mod-root "dave" "packages/foot.nix")
+    (mod-root "dave" "packages/hyprlock.nix")
+    (mod-root "dave" "packages/rofi.nix")
+    (mod-root "dave" "packages/swaync.nix")
+    (mod-root "dave" "packages/waybar.nix")
+    (mod-root "dave" "packages/yazi.nix")
   ];
 
   services.hyprpolkitagent.enable = true;

@@ -1,6 +1,6 @@
-{ ... }: {
+{ mod-root, ... }: {
   imports = [
-    ../system/home-manager.nix
+    (mod-root "system/home-manager.nix")
   ];
 
   users.users.dave = {

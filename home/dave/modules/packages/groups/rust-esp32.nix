@@ -1,6 +1,6 @@
-{ pkgs, ... }: {
+{ mod-root, pkgs, ... }: {
   imports = [
-    ./rust.nix
+    (mod-root "dave" "packages/neovim.nix")
   ];
 
   home.packages = with pkgs; [

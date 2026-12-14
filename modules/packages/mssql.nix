@@ -1,6 +1,6 @@
-{ pkgs, ... }: {
+{ mod-root, pkgs, ... }: {
   imports = [
-    ./docker.nix
+    (mod-root "packages/docker.nix")
   ];
 
   virtualisation.oci-containers.containers.mssql = {
