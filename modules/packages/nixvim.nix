@@ -1,11 +1,5 @@
-{ ... }:
-let
-  nixvim = import (import ../../npins).nixvim;
-in
-{
+{ npins, ... }: {
   imports = [
-    nixvim.nixosModules.nixvim
+    (import npins.nixvim).nixosModules.nixvim
   ];
-
-  _module.args.nixvim = nixvim;
 }

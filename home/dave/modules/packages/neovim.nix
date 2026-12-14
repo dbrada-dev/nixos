@@ -1,4 +1,4 @@
-{ nixvim, pkgs, ... }:
+{ pkgs, ... }:
 
 let
   mkNvPlugin = pkg: pkg.overrideAttrs (old: {
@@ -13,8 +13,8 @@ let
 in
 {
   imports = [
-    nixvim.homeModules.nixvim
     ./fish.nix
+    ./nixvim.nix
   ];
 
   programs.nixvim = { lib, ... }: {

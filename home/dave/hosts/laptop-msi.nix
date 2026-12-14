@@ -21,7 +21,10 @@
   ];
 
   home.packages = with pkgs; [
+    antigravity-cli
+    blender
     bluetui
+    dbeaver-bin
     figlet
     file
     firefox
@@ -34,6 +37,7 @@
     poppler-utils
     python3
     ripgrep
+    unityhub
     util-linux
     whitesur-icon-theme
     wl-clipboard

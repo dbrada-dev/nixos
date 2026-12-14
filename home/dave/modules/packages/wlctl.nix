@@ -1,7 +1,7 @@
-{ pkgs, sources, flake-compat, ... }:
+{ npins, pkgs, ... }:
 let
-  wlctl = (flake-compat {
-    src = sources.wlctl;
+  wlctl = (import npins.flake-compat {
+    src = npins.wlctl;
   }).defaultNix;
 in
 {

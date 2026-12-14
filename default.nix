@@ -1,13 +1,9 @@
 let
-  sources = import ./npins;
+  npins = import ./npins;
 in
-import "${sources.nixpkgs}/nixos" {
-  configuration = {
-    imports = [ ./configuration.nix ];
-    nixpkgs.config.allowUnfree = true;
-    nix.nixPath = [
-      "nixos-config=/etc/nixos/configuration.nix"
-      "nixpkgs=${sources.nixpkgs}"
-    ];
+import (npins.nixpkgs + "/nixos") {
+  configuration.imports = [ ./configuration.nix ];
+  specialArgs = {
+    inherit npins;
   };
 }

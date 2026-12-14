@@ -1,7 +1,5 @@
 { ... }: {
   imports = [
-    ../packages/flake-compat.nix
-    ../packages/nixvim.nix
     ../system/home-manager.nix
   ];
 

@@ -1,4 +1,4 @@
-{ pkgs, sources, ... }:
+{ npins, pkgs, ... }:
 let
   runtimeLibs = with pkgs; [
     alsa-lib
@@ -20,7 +20,7 @@ let
     pname = "horizon-launcher";
     version = "latest";
 
-    src = sources.horizon-launcher;
+    src = npins.horizon-launcher;
 
     unpackPhase = ''
       runHook preUnpack

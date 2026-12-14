@@ -1,10 +1,10 @@
-{ pkgs, ... }:
-let
-  unstableSrc = (import ../../npins).nixpkgs-unstable;
-in
-{
-  _module.args.pkgs-unstable = import unstableSrc {
-    system = pkgs.stdenv.hostPlatform.system;
-    config = pkgs.config;
-  };
+{ npins, ... }: {
+  nixpkgs.overlays = [
+    (final: prev: {
+      unstable = import npins.nixpkgs-unstable {
+        system = prev.stdenv.hostPlatform.system;
+        config = prev.config;
+      };
+    })
+  ];
 }
