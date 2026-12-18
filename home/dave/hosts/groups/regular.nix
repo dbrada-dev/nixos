@@ -29,6 +29,7 @@
     btop
     imv
     jq
+    obsidian
     pamixer
     poppler-utils
     python3
