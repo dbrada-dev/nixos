@@ -30,7 +30,9 @@
     imv
     jq
     pamixer
+    pavucontrol
     poppler-utils
+    pulseaudio
     python3
     ripgrep
     util-linux
@@ -39,4 +41,6 @@
     xdg-utils
     zathura
   ];
+
+  programs.vesktop.enable = true;
 }
