@@ -32,30 +32,78 @@
 
       if status is-interactive && test "$TERM_PROGRAM" != "vscode" && test "$TERM" != "xterm-256color"
         fastfetch
+      end
 
-        function cd
+      rm -rf ~/.temp_session
+    '';
+
+    functions = {
+      cd = ''
+        if status is-interactive && test "$TERM_PROGRAM" != "vscode" && test "$TERM" != "xterm-256color"
           if set -q argv[1]
             z $argv; and ls
           else
             z ~; and ls
           end
-        end
-      end
-      
-      rm -rf ~/.temp_session
-
-      function agy --description 'Run agy inside a sandbox folder if launched from the home directory'
-        if test "$PWD" = "$HOME"
-          mkdir -p "$HOME/.gemini/.agy-sb"
-          builtin cd "$HOME/.gemini/.agy-sb/"
-          command agy $argv
-          builtin cd "$HOME"
         else
-          command agy $argv
+          builtin cd $argv
         end
-      end
+      '';
 
-      function extract
+      agy = {
+        description = "Run agy inside a sandbox folder if launched from the home directory";
+        body = ''
+          if test "$PWD" = "$HOME"
+            mkdir -p "$HOME/.gemini/.agy-sb"
+            builtin cd "$HOME/.gemini/.agy-sb/"
+            command agy $argv
+            builtin cd "$HOME"
+          else
+            command agy $argv
+          end
+        '';
+      };
+
+      findecho = {
+        description = "Forward args before -- to find and append results into a new file after --";
+        body = ''
+          set -l sep_idx (contains -i -- -- $argv)
+          if test -z "$sep_idx"
+            echo "Usage: findecho [find_args...] -- <new_output_file>" >&2
+            return 1
+          end
+
+          set -l find_args
+          if test $sep_idx -gt 1
+            set find_args $argv[1..(math$sep_idx - 1)]
+          end
+
+          set -l post_args $argv[(math$sep_idx + 1)..-1]
+          if test (count $post_args) -ne 1
+            echo "Error: Provide exactly one output file path after --." >&2
+            return 1
+          end
+
+          set -l out_file $post_args[1]
+          set -l out_dir (dirname -- "$out_file")
+
+          if not test -d "$out_dir"
+            echo "Error: Target directory '$out_dir' does not exist." >&2
+            return 1
+          end
+
+          if test -e "$out_file"
+            echo "Error: Target file '$out_file' already exists." >&2
+            return 1
+          end
+
+          find $find_args -exec bash -c 'echo "$2" && echo "" >> "$1" && echo "$2" >> "$1" && cat "$2" >> "$1" && echo -e "\n--=== EOF ===--\n" >> "$1"' _ "$out_file" {} \;
+          sed -i '1d' "$out_file"
+          echo -e "\n$out_file: $(wc -l$out_file | grep -oE --color=never '[0-9]+') lines"
+        '';
+      };
+
+      extract = ''
         for arg in $argv
           if test -f "$arg"
             bsdtar -xvf "$arg"
@@ -63,47 +111,47 @@
             echo "$arg : not a file"
           end
         end
-      end
+      '';
 
-      function cpg
+      cpg = ''
         if test -d "$argv[2]"
-          cp $argv[1] $argv[2]
+          cp $argv[1]$argv[2]
           cd $argv[2]
         else
-          cp $argv[1] $argv[2]
+          cp $argv[1]$argv[2]
         end
-      end
+      '';
 
-      function mvg
+      mvg = ''
         if test -d "$argv[2]"
-          mv $argv[1] $argv[2]
+          mv $argv[1]$argv[2]
           cd $argv[2]
         else
-          mv $argv[1] $argv[2]
+          mv $argv[1]$argv[2]
         end
-      end
+      '';
 
-      function mkdirg
+      mkdirg = ''
         mkdir -p $argv[1]
         cd $argv[1]
-      end
+      '';
 
-      function up
+      up = ''
         set -l limit $argv[1]
         set -l path ""
         for i in (seq $limit)
           set path $path/..
         end
         cd $path
-      end
+      '';
 
-      function trim
+      trim = ''
         set -l var (string join " " $argv)
         set var (string trim $var)
         echo -n $var
-      end
+      '';
 
-      function print_message
+      print_message = ''
         set -l messages \
           "(╯°□°）╯︵ ┻━┻" \
           "¯\_(ツ)_/¯" \
@@ -191,13 +239,16 @@
         set_color --bold red
         echo -e "\n  $msg\n"
         set_color normal
-      end
+      '';
 
-      function __fish_command_not_found_handler --on-event fish_command_not_found
-        print_message
-        echo "fish: Unknown command: $argv[1]" >&2
-        return 127
-      end
-    '';
+      __fish_command_not_found_handler = {
+        onEvent = "fish_command_not_found";
+        body = ''
+          print_message
+          echo "fish: Unknown command: $argv[1]" >&2
+          return 127
+        '';
+      };
+    };
   };
 }

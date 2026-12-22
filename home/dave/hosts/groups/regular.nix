@@ -29,6 +29,7 @@
     btop
     imv
     jq
+    obsidian
     pamixer
     pavucontrol
     poppler-utils
