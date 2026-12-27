@@ -37,6 +37,11 @@ in
         ratio = [ 1 4 3 ];
       };
     };
+    settings = {
+      open.prepend_rules = [
+        { url = "*.{zip,rar,7z,tar,gz,xz,zst,bz2}"; use = [ "extract" "reveal" ]; }
+      ];
+    };
     initLua = ''
       local current_w = 80
       local old_layout = Tab.layout

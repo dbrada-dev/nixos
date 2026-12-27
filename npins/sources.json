@@ -31,9 +31,9 @@
     },
     "horizon-launcher": {
       "type": "Url",
-      "url": "https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.109/horizon-launcher-linux-x86_64.tar.gz",
+      "url": "https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.127/horizon-launcher-linux-x86_64.tar.gz",
       "unpack": false,
-      "hash": "sha256-3vH+vY8aMPEI2BrjIbm2h9SXEVBInMm0q4//QxfYsUU="
+      "hash": "sha256:0g80wrcrz21jl94917xqf6wprr0hs0d6v8r9r3axgqnlb4q3dmfy"
     },
     "nixpkgs": {
       "type": "Channel",

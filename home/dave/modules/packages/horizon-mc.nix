@@ -16,10 +16,9 @@ let
     wayland
   ];
 
-  horizon = pkgs.stdenv.mkDerivation {
-    pname = "horizon-launcher";
+  horizonUnwrapped = pkgs.stdenv.mkDerivation {
+    pname = "horizon-launcher-unwrapped";
     version = "latest";
-
     src = npins.horizon-launcher;
 
     unpackPhase = ''
@@ -28,11 +27,7 @@ let
       runHook postUnpack
     '';
 
-    nativeBuildInputs = [
-      pkgs.autoPatchelfHook
-      pkgs.makeWrapper
-    ];
-
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
     buildInputs = runtimeLibs;
 
     installPhase = ''
@@ -40,10 +35,38 @@ let
       install -Dm755 horizon-launcher $out/bin/horizon-launcher
       runHook postInstall
     '';
+  };
 
-    postFixup = ''
-      wrapProgram $out/bin/horizon-launcher \
-        --prefix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath runtimeLibs}"
+  horizon = pkgs.buildFHSEnv {
+    pname = "horizon-launcher";
+    version = "latest";
+
+    targetPkgs = p: runtimeLibs ++ (with p; [
+      alsa-lib.dev
+      dbus
+      fontconfig
+      freetype
+      gamemode
+      gcc
+      glibc.dev
+      libglvnd
+      libXext
+      libXrender
+      libXt
+      libXtst
+      libXxf86vm
+      pkg-config
+      procps
+      udev.dev
+      xdg-utils
+      zlib
+    ]);
+
+    runScript = "${horizonUnwrapped}/bin/horizon-launcher";
+
+    profile = ''
+      export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
+      export PKG_CONFIG_PATH="/usr/lib/pkgconfig:/usr/share/pkgconfig''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
     '';
   };
 in
